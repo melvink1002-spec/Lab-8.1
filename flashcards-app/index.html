@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flashcards App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="site-header" role="banner">
+      <h1 class="site-title">Flashcards</h1>
+      <div class="header-actions">
+        <button id="create-deck-btn" class="btn primary" aria-haspopup="dialog">New Deck</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" role="navigation" aria-label="Decks">
+        <div class="sidebar-inner">
+          <div class="search-wrap">
+            <label for="deck-search" class="visually-hidden">Search decks</label>
+            <input id="deck-search" class="input" type="search" placeholder="Search decks or cards" aria-label="Search decks or cards">
+            <div id="search-count" aria-live="polite" class="search-count"></div>
+          </div>
+          <ul id="decks-list" class="decks-list" role="list"></ul>
+          <div id="decks-empty" class="empty-state" hidden>
+            <div class="empty-icon">📚</div>
+            <h2>No decks yet</h2>
+            <p>Create a deck to start adding flashcards.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" role="main">
+        <div class="toolbar">
+          <button id="create-card-btn" class="btn" disabled>Create Card</button>
+          <div class="spacer"></div>
+        </div>
+
+        <section id="cards-area" class="cards-area" aria-live="polite">
+          <div id="cards-empty" class="empty-state" hidden>
+            <div class="empty-icon">🎴</div>
+            <h2>No cards</h2>
+            <p>Select a deck or create your first card.</p>
+          </div>
+          <div id="cards-grid" class="cards-grid" role="list"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer" role="contentinfo">
+      <small>Flashcards — keyboard friendly · accessible</small>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+    <div class="modal-backdrop" data-dismiss="modal"></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close btn" aria-label="Close">×</button>
+      <h2 id="modal-title">Modal</h2>
+      <form id="modal-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" required>
+        <label for="front">Front (question)</label>
+        <textarea id="front" name="front"></textarea>
+        <label for="back">Back (answer)</label>
+        <textarea id="back" name="back"></textarea>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" class="btn" data-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="storage.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
